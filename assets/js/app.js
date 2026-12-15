@@ -1,0 +1,110 @@
+const memberNameControl=document.getElementById("memberName")
+const memberEmailControl=document.getElementById("memberEmail")
+const memberContactControl=document.getElementById("memberContact")
+const memberAgeControl=document.getElementById("memberAge")
+const membershipPlanControl =document.getElementById("membershipPlan")
+const joiningDateControl=document.getElementById("joiningDate")
+const membershipFeeControl=document.getElementById("membershipFee")
+const membershipStatusControl=document.getElementById("membershipStatus")
+const addBtn =document.getElementById("addBtn")
+const updateBtn=document.getElementById("updateBtn")
+const memberContainer=document.getElementById("memberContainer")
+const memberForm=document.getElementById("memberForm")
+
+
+
+
+let members = [
+    {
+        memberId: 1,
+        memberName: "Rahul Sharma",
+        memberEmail: "rahul@gmail.com",
+        memberContact: "9876543210",
+        memberAge: 24,
+        membershipPlan: "Monthly",
+        membershipStatus: "Active",
+        joiningDate: "2026-11-10",
+        membershipFee: 1500
+    },
+    {
+        memberId: 2,
+        memberName: "Priya Patil",
+        memberEmail: "priya@gmail.com",
+        memberContact: "9876543211",
+        memberAge: 22,
+        membershipPlan: "Quarterly",
+        membershipStatus: "Active",
+        joiningDate: "2026-10-15",
+        membershipFee: 4000
+    },
+    {
+        memberId: 3,
+        memberName: "Amit Verma",
+        memberEmail: "amit@gmail.com",
+        memberContact: "9876543212",
+        memberAge: 28,
+        membershipPlan: "Yearly",
+        membershipStatus: "Expired",
+        joiningDate: "2025-10-05",
+        membershipFee: 12000
+    },
+    {
+        memberId: 4,
+        memberName: "Sneha Joshi",
+        memberEmail: "sneha@gmail.com",
+        memberContact: "9876543213",
+        memberAge: 25,
+        membershipPlan: "Half Yearly",
+        membershipStatus: "Active",
+        joiningDate: "2026-09-20",
+        membershipFee: 7000
+    },
+    {
+        memberId: 5,
+        memberName: "Karan Singh",
+        memberEmail: "karan@gmail.com",
+        memberContact: "9876543214",
+        memberAge: 30,
+        membershipPlan: "Monthly",
+        membershipStatus: "Expired",
+        joiningDate: "2026-08-01",
+        membershipFee: 1500
+    }
+];
+if(localStorage.getItem('members')){
+    members=JSON.parse(localStorage.getItem('members'))
+}else{
+    localStorage.setItem('members',JSON.stringify(members))
+}
+function onRead(members){
+    let result='';
+
+    members.forEach((ele,i)=>{
+         result+=`<tr id="${ele.memberId}">
+              <td>${i+1}</td>
+              <td>${ele.memberName}</td>
+              <td>${ele.memberEmail}</td>
+              <td>${ele.memberContact}</td>
+              <td>${ele.memberAge}</td>
+              <td>${ele.membershipPlan}</td>
+              <td>${ele.membershipStatus}</td>
+              <td>${ele.joiningDate}</td>
+              <td>${ele.membershipFee}</td>
+
+              <td>
+              <button class="edit-btn" data-id="${ele.memberId}" onclick="onEdit(this)">Edit</button>
+              </td>
+              <td>
+                    <button class="delete-btn" data-id="${ele.memberId}" onclick="onRemove(this)">Delete</button>
+                    </td>
+                    </tr>
+
+
+              `
+    })
+
+memberContainer.innerHTML=result
+
+}
+onRead(members)
+
