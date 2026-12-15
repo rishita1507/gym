@@ -154,3 +154,35 @@ addBtn.classList.add('d-none')
 updateBtn.classList.remove('d-none')
     
 }
+
+
+// update
+function onupdate(){
+    let update_Id=memberForm.getAttribute('edit-id')
+    console.log(update_Id)
+
+    let update_Obj={
+        memberId:update_Id,
+        memberName:memberNameControl.value,
+        memberEmail:memberEmailControl.value,
+        memberContact:memberContactControl.value,
+        memberAge: memberAgeControl.value,
+        membershipPlan:membershipPlanControl.value,
+        membershipStatus:membershipStatusControl.value,
+        membershipFee:membershipFeeControl.value,
+        joiningDate:joiningDateControl.value,
+    }
+    
+    let getIndex = members.findIndex(e=>{return e.memberId == update_Id})
+        console.log(update_Obj)
+       members[getIndex]=update_Obj
+       memberForm.reset()
+       addBtn.classList.remove('d-none')
+       updateBtn.classList.add('d-none')
+       memberForm.removeAttribute('edit-id')
+       localStorage.setItem('members',JSON.stringify(members))
+       onRead(members)
+
+
+}
+updateBtn.addEventListener("click",onupdate)
