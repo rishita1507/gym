@@ -108,3 +108,26 @@ memberContainer.innerHTML=result
 }
 onRead(members)
 
+// create
+function onAdd(e){
+    e.preventDefault()
+    let obj={
+        memberName:memberNameControl.value,
+        memberEmail:memberEmailControl.value,
+        memberContact:memberContactControl.value,
+        memberAge: memberAgeControl.value,
+        membershipPlan:membershipPlanControl.value,
+        membershipStatus:membershipStatusControl.value,
+        membershipFee:membershipFeeControl.value,
+        joiningDate:joiningDateControl.value,
+        memberId:crypto.randomUUID()
+        
+        
+    }
+    console.log(obj)
+    members.push(obj)
+    memberForm.reset()
+    localStorage.setItem('members',JSON.stringify(members))
+    onRead(members)
+}
+memberForm.addEventListener('submit',onAdd)
