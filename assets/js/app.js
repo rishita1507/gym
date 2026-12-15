@@ -186,3 +186,17 @@ function onupdate(){
 
 }
 updateBtn.addEventListener("click",onupdate)
+
+
+// Remove
+function onRemove(ele){
+    let getConfirm = confirm('Are you sure?')
+    if(getConfirm){
+        let REMOVE_ID=ele.getAttribute('data-id');
+        let removeIndex=members.findIndex(m=> m.memberId == REMOVE_ID)
+        members.splice(removeIndex,1)
+        console.log(members)
+        localStorage.setItem('members',JSON.stringify(members))
+        onRead(members)
+    }
+}
