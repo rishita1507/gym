@@ -131,3 +131,26 @@ function onAdd(e){
     onRead(members)
 }
 memberForm.addEventListener('submit',onAdd)
+
+
+// Edit
+function onEdit(eve){
+    let Edit_Id=eve.getAttribute('data-id')
+    console.log(Edit_Id)
+    let Edit_Obj=members.find(e=>{
+        return e.memberId == Edit_Id})
+        console.log(Edit_Obj)
+        memberNameControl.value=Edit_Obj.memberName;
+        memberEmailControl.value=Edit_Obj.memberEmail;
+        memberContactControl.value=Edit_Obj.memberContact;
+        memberAgeControl.value=Edit_Obj.memberAge;
+        membershipPlanControl.value=Edit_Obj.membershipPlan;
+        membershipStatusControl.value=Edit_Obj.membershipStatus;
+        membershipFeeControl.value=Edit_Obj.membershipFee;
+        joiningDateControl.value=Edit_Obj.joiningDate
+
+memberForm.setAttribute('edit-id',Edit_Id)
+addBtn.classList.add('d-none')
+updateBtn.classList.remove('d-none')
+    
+}
